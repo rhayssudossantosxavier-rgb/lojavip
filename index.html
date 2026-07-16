@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lojinha VIP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: #1e1e1e;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.5);
+        }
+        .btn {
+            background-color: #ff0000;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .btn-wpp {
+            background-color: #25d366;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .hidden { display: none; }
+        .product {
+            border: 1px solid #333;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 10px;
+            background: #252525;
+        }
+        .product img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        #timer {
+            font-size: 24px;
+            color: #ffcc00;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Passo 1: Botão Entrar -->
+    <div id="step-enter">
+        <h2>Acesse a Lojinha VIP</h2>
+        <p>Clique abaixo para iniciar.</p>
+        <button class="btn" onclick="startVerification()">ENTRAR</button>
+    </div>
+
+    <!-- Passo 2: Timer e Sucesso -->
+    <div id="step-verify" class="hidden">
+        <h2 id="verify-title">Inscrevendo-se no Canal...</h2>
+        <p id="verify-text">Aguarde a validação do acesso.</p>
+        <div id="timer">3</div>
+    </div>
+
+    <!-- Passo 3: A Lojinha -->
+    <div id="step-shop" class="hidden">
+        <h2>🛒 Lojinha VIP</h2>
+        <p>Escolha seu produto abaixo:</p>
+
+        <!-- Produto 1 -->
+        <div class="product">
+            <h3>MOD MENU (1 Dia)</h3>
+            <!-- Substitua o link da imagem abaixo se desejar -->
+            <img src="https://placeholder.com" alt="Mod Menu">
+            <p><strong>Preço: R$ 5,00</strong></p>
+            <a href="https://wa.me" target="_blank" class="btn-wpp">Comprar via WhatsApp</a>
+        </div>
+
+        <!-- Produto 2 -->
+        <div class="product">
+            <h3>TEXTURAS!</h3>
+            <p>Modificações exclusivas.</p>
+            <p><strong>Preço: R$ 1,00 cada</strong></p>
+            <a href="https://wa.me" target="_blank" class="btn-wpp">Comprar via WhatsApp</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function startVerification() {
+        // Esconde o botão entrar
+        document.getElementById('step-enter').classList.add('hidden');
+        // Mostra a tela de verificação
+        document.getElementById('step-verify').classList.remove('hidden');
+        
+        // Abre o canal do YouTube em uma nova aba para inscrição
+        window.open('https://youtube.com', '_blank');
+
+        // Inicia o cronômetro de 3 segundos
+        let count = 3;
+        const timerElement = document.getElementById('timer');
+        
+        const countdown = setInterval(() => {
+            count--;
+            if (count > 0) {
+                timerElement.innerText = count;
+            } else if (count === 0) {
+                timerElement.innerText = "0";
+                document.getElementById('verify-title').innerText = "SUCESSO!";
+                document.getElementById('verify-text').innerText = "Acesso liberado!";
+            } else {
+                clearInterval(countdown);
+                // Transiciona para a loja
+                document.getElementById('step-verify').classList.add('hidden');
+                document.getElementById('step-shop').classList.remove('hidden');
+            }
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
